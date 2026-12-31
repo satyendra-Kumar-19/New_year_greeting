@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .box {
+            margin:20px auto;
+            height: 300px;
+            width: 80vw;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(201, 200, 200, 0.897);
+        }
+        .box div {
+            height: 100px;
+            width:100px;
+            text-align: center;
+            font-size: 20px;
+            display:inline-block;
+            background-color: blanchedalmond;
+            box-shadow: 0 0 50px rgba(12, 12, 12, 0.897);
+            margin:100px 100px;
+            margin-right: 50px;
+            border-radius: 20px;
+        }
+        .box div:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="box1">Page 1</div>
+        <div class="box2">Page 2</div>
+        <div class="box3">Page 3</div>
+    </div>
+
+
+    <a href="Try1/index1.html" id="l1"></a>
+    <a href="try2/index2.html" id="l2"></a>
+    <a href="Try3/index3.html" id="l3"></a>
+    <script>
+        let page1 = document.querySelector(".box1");
+        let page2 = document.querySelector(".box2");
+        let page3 = document.querySelector(".box3");
+        let l1 = document.querySelector("#l1");
+        let l2 = document.querySelector("#l2");
+        let l3 = document.querySelector("#l3");
+        page1.addEventListener("click",function(){
+            l1.click();
+        })
+        page2.addEventListener("click",function(){
+            l2.click();
+        })
+        page3.addEventListener("click",function(){
+            l3.click();
+        })
+    </script>
+</body>
+</html>
