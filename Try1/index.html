@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: bisque;
+            color: maroon;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        #first-heading {
+            color: maroon;
+        }
+
+        .year-change {
+            margin: 40px auto;
+            height: 200px;
+            width: 220px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 40px rgba(209, 170, 121, 0.822);
+            position: relative;
+        }
+
+        #seven {
+            font-size: 50px;
+            position: absolute;
+            top: 20px;
+            left: 130px;
+            padding: 4px 10px;
+            box-shadow: 0 0 10px rgba(240, 180, 108, 0.774);
+            cursor: grab;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        #seven:active {
+            cursor: grabbing;
+        }
+
+        #seven:hover {
+            background-color: rgb(252, 201, 139);
+            box-shadow: 0 0 10px black;
+        }
+
+        #old-year {
+            font-size: 50px;
+            position: absolute;
+            top: 100px;
+            left: 10px;
+            display: flex;
+            gap: 2px;
+        }
+
+        #old-year span {
+            padding: 4px 10px;
+            box-shadow: 0 0 10px rgba(240, 180, 108, 0.774);
+            display: inline-block;
+        }
+
+        #six {
+            transition: all 0.5s ease;
+        }
+
+        .success {
+            background-color: #d6f5d6;
+            box-shadow: 0 0 15px green !important;
+            transform: scale(1.2);
+        }
+
+        #message {
+            font-size: 20px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .dragging {
+            opacity: 0.5;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1 id="first-heading">Happy New Year 2027</h1>
+
+    <div class="year-change">
+
+        <p id="seven" draggable="true">7</p>
+
+        <p id="old-year">
+            <span>2</span>
+            <span>0</span>
+            <span>2</span>
+            <span id="six">6</span>
+        </p>
+
+    </div>
+
+    <p id="message">Drag 7 and drop it over 6!</p>
+
+
+    <script>
+
+        const seven = document.querySelector("#seven");
+        const six = document.querySelector("#six");
+        const heading = document.querySelector("#first-heading");
+        const message = document.querySelector("#message");
+
+        // 1. When dragging starts
+        seven.addEventListener("dragstart", (event) => {
+
+            event.dataTransfer.setData("text/plain", "7");
+
+            seven.classList.add("dragging");
+
+        });
+
+
+        // 2. When dragging ends
+        seven.addEventListener("dragend", () => {
+
+            seven.classList.remove("dragging");
+
+        });
+
+
+        // 3. Allow dropping over 6
+        six.addEventListener("dragover", (event) => {
+
+            event.preventDefault();
+
+        });
+
+
+        // 4. When 7 is dropped over 6
+        six.addEventListener("drop", (event) => {
+
+            event.preventDefault();
+
+            // Check dragged value
+            const draggedValue = event.dataTransfer.getData("text/plain");
+
+            if (draggedValue !== "7") return;
+
+            // Change 6 into 7
+            six.textContent = "7";
+
+            // Hide original 7
+            seven.style.display = "none";
+
+            // Apply success animation
+            six.classList.add("success");
+
+            // Change heading
+            heading.textContent = "🎉 Happy New Year 2027! 🎉";
+
+            // Display success message
+            message.textContent = "Congratulations! Welcome to 2027!";
+
+        });
+
+    </script>
+
+</body>
+</html>

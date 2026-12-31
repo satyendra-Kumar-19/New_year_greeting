@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Message Container</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #e9f5e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .message-container {
+            width: min(550px, 90%);
+            height: 400px;
+            background: linear-gradient(
+                135deg,
+                #b7e4c7,
+                #74c69d
+            );
+            border: 2px solid #40916c;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(22, 101, 52, 0.2);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message {
+            font-size: 28px;
+            font-weight: bold;
+            color: #14532d;
+            text-align: center;
+            padding: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="message-container">
+
+        <div class="message">
+            Happy New Year 2027! 🎉
+        </div>
+
+    </div>
+
+</body>
+</html>
